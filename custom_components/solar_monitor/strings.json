@@ -1,0 +1,63 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Solar Monitor display",
+        "description": "Enter the display host name or IP address.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Solar Monitor display found",
+        "description": "Add {name} ({host}) to Home Assistant?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the display. Check the address and that the local page is enabled."
+    },
+    "abort": {
+      "already_configured": "This display is already configured.",
+      "cannot_connect": "Cannot reach the display.",
+      "not_solar_monitor": "The device is not a Solar Monitor display."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "portal": {
+        "name": "Portal connection"
+      }
+    },
+    "sensor": {
+      "rssi": {
+        "name": "Wi-Fi signal"
+      },
+      "last_boot": {
+        "name": "Last boot"
+      },
+      "reset_reason": {
+        "name": "Last boot reason"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "ip": {
+        "name": "IP address"
+      },
+      "portal_last_contact": {
+        "name": "Last Portal contact"
+      },
+      "ram_internal_free": {
+        "name": "Internal RAM free"
+      },
+      "ram_internal_min": {
+        "name": "Internal RAM minimum"
+      },
+      "psram_free": {
+        "name": "PSRAM free"
+      }
+    }
+  }
+}

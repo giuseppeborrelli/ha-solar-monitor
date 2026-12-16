@@ -1,0 +1,63 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Display Solar Monitor",
+        "description": "Inserisci il nome o l'indirizzo IP del display.",
+        "data": {
+          "host": "Host",
+          "port": "Porta"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Trovato un display Solar Monitor",
+        "description": "Aggiungere {name} ({host}) a Home Assistant?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Il display non risponde. Controlla l'indirizzo e che la pagina locale sia attiva."
+    },
+    "abort": {
+      "already_configured": "Questo display è già configurato.",
+      "cannot_connect": "Il display non risponde.",
+      "not_solar_monitor": "Il dispositivo non è un display Solar Monitor."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "portal": {
+        "name": "Collegamento al Portal"
+      }
+    },
+    "sensor": {
+      "rssi": {
+        "name": "Segnale Wi-Fi"
+      },
+      "last_boot": {
+        "name": "Ultimo avvio"
+      },
+      "reset_reason": {
+        "name": "Motivo ultimo avvio"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "ip": {
+        "name": "Indirizzo IP"
+      },
+      "portal_last_contact": {
+        "name": "Ultimo contatto col Portal"
+      },
+      "ram_internal_free": {
+        "name": "RAM interna libera"
+      },
+      "ram_internal_min": {
+        "name": "RAM interna minima"
+      },
+      "psram_free": {
+        "name": "PSRAM libera"
+      }
+    }
+  }
+}
