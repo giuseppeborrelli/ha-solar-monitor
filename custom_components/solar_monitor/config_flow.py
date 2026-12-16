@@ -35,20 +35,36 @@ class SolarMonitorConfigFlow(ConfigFlow, domain=DOMAIN):
         self, discovery_info: ZeroconfServiceInfo
     ) -> ConfigFlowResult:
         """A display announced itself on the network."""
-        host = discovery_info.host
         port = discovery_info.port or DEFAULT_PORT
         device_id = discovery_info.properties.get("id")
         if not device_id:
             return self.async_abort(reason="not_solar_monitor")
 
         await self.async_set_unique_id(device_id)
-        # gia' configurata: aggiorna l'indirizzo se il router lo ha cambiato
+
+        # Prefer the mDNS host name (smart-solar-7.local): the router may hand
+        # the display a new IP after a Wi-Fi reconnect, and Home Assistant
+        # resolves .local names itself. Fall back to the IP if the name does
+        # not answer.
+        status: dict[str, Any] | None = None
+        host = discovery_info.host
+        hostname = (discovery_info.hostname or "").rstrip(".")
+        if hostname.endswith(".local"):
+            try:
+                status = await self._async_probe(hostname, port)
+            except SolarMonitorError:
+                _LOGGER.debug("%s does not answer, using %s", hostname, host)
+            else:
+                host = hostname
+
+        # already configured: store the (possibly new) address and reload
         self._abort_if_unique_id_configured(updates={CONF_HOST: host, CONF_PORT: port})
 
-        try:
-            status = await self._async_probe(host, port)
-        except SolarMonitorError:
-            return self.async_abort(reason="cannot_connect")
+        if status is None:
+            try:
+                status = await self._async_probe(host, port)
+            except SolarMonitorError:
+                return self.async_abort(reason="cannot_connect")
 
         self._host = host
         self._port = port

@@ -9,7 +9,9 @@ Integrazione per i display **Solar Monitor**. Home Assistant trova da solo i dis
 3. Cerca **Solar Monitor** in HACS, installala e riavvia Home Assistant.
 4. Apri Impostazioni → Dispositivi e servizi. Il display compare tra i dispositivi **rilevati**: premi **Configura**.
 
-Se il display non compare, premi **Aggiungi integrazione** → **Solar Monitor** e inserisci `smart-solar-10.local` oppure il suo indirizzo IP.
+Se il display non compare, premi **Aggiungi integrazione** → **Solar Monitor** e inserisci il suo nome di rete (`smart-solar-10.local` per il 10", `smart-solar-7.local` per il 7") oppure il suo indirizzo IP.
+
+L'integrazione usa il nome di rete `.local`, non l'indirizzo IP: se il router assegna al display un nuovo indirizzo, Home Assistant continua a trovarlo. I display già configurati con l'indirizzo IP passano al nome di rete al successivo riavvio di Home Assistant.
 
 ## Requisiti
 
