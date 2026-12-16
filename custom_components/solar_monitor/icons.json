@@ -1,0 +1,13 @@
+{
+  "entity": {
+    "sensor": {
+      "firmware": { "default": "mdi:chip" },
+      "ip": { "default": "mdi:ip-network" },
+      "reset_reason": { "default": "mdi:restart-alert" },
+      "portal_last_contact": { "default": "mdi:cloud-clock-outline" }
+    },
+    "binary_sensor": {
+      "portal": { "default": "mdi:cloud-check-outline", "state": { "off": "mdi:cloud-off-outline" } }
+    }
+  }
+}
