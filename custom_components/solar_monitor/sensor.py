@@ -86,7 +86,6 @@ SENSORS: tuple[SolarMonitorSensorDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=0,
         entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
         value_fn=lambda d: d.get("portal_last_contact_s"),
     ),
     SolarMonitorSensorDescription(
@@ -105,7 +104,6 @@ SENSORS: tuple[SolarMonitorSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfInformation.KIBIBYTES,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
         value_fn=lambda d: d.get("ram_internal_min_kb"),
     ),
     SolarMonitorSensorDescription(
@@ -115,7 +113,6 @@ SENSORS: tuple[SolarMonitorSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfInformation.KIBIBYTES,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
         value_fn=lambda d: d.get("psram_free_kb"),
     ),
 )

@@ -28,8 +28,10 @@ Ogni display diventa un dispositivo. L'integrazione legge `http://<display>/stat
 | Ultimo avvio, Motivo ultimo avvio | |
 | Firmware, Indirizzo IP | |
 | Collegamento al Portal | connettività |
-| RAM interna libera | KiB |
-| Ultimo contatto col Portal, RAM interna minima, PSRAM libera | disattivate di default |
+| Ultimo contatto col Portal | secondi |
+| RAM interna libera, RAM interna minima, PSRAM libera | KiB |
+
+Tutte le entità sono attive di serie (dalla versione 0.1.3). Sui display configurati con una versione precedente, Ultimo contatto col Portal, RAM interna minima e PSRAM libera vengono attivate in automatico dopo l'aggiornamento, tranne quelle che hai disattivato tu.
 
 Tutto avviene nella rete locale: l'integrazione non usa servizi cloud.
 
