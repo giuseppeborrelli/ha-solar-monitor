@@ -8,8 +8,8 @@ Solar Monitor è un ecosistema di display touch che mostrano in tempo reale prod
 
 | Modello | Descrizione | Nome di rete |
 |---|---|---|
-| [Smart Solar 10"](https://www.solarmonitorportal.it/Prodotti/Smart10) | Schermo grande da parete, il più completo: flussi di energia, autosufficienza, meteo a tre giorni, sensore di luminosità, lettura diretta dal datalogger dell'inverter | `smart-solar-10.local` |
-| [Smart Solar 7"](https://www.solarmonitorportal.it/Prodotti/Smart7) | Pannello a installazione fissa, sempre acceso: produzione, consumo di casa e scambio con la rete, anche in locale dal datalogger | `smart-solar-7.local` |
+| [Smart Solar 10"](https://www.solarmonitorportal.it/Prodotti/Smart10) | Schermo grande con supporto da tavolo, il più completo: flussi di energia, autosufficienza, meteo a tre giorni, sensore di luminosità, lettura diretta dal datalogger dell'inverter | `smart-solar-10.local` |
+| [Smart Solar 7"](https://www.solarmonitorportal.it/Prodotti/Smart7) | Display con supporto da tavolo, sempre acceso: produzione, consumo di casa e scambio con la rete, anche in locale dal datalogger | `smart-solar-7.local` |
 | [Smart Solar 4"](https://www.solarmonitorportal.it/Prodotti/Smart4) | Compatto, schermo quadrato, alimentato dal quadro elettrico di barca, camper o van: solare, inverter, batterie di servizio e motore, meteo | — |
 
 Il 4" non ha ancora la pagina locale nel firmware, quindi per ora Home Assistant non lo rileva.
