@@ -32,16 +32,20 @@ L'integrazione usa il nome di rete `.local`, non l'indirizzo IP: se il router as
 
 ## Dati
 
-Ogni display diventa un dispositivo. L'integrazione legge `http://<display>/status.json` ogni 30 secondi e crea queste entità:
+Ogni display diventa un dispositivo. L'integrazione legge `http://<display>/status.json` ogni 30 secondi e crea queste entità, tutte nella sezione **Diagnostica** del dispositivo:
 
-| Entità | Note |
+| Entità | Esempio |
 |---|---|
-| Segnale Wi-Fi | dBm |
-| Ultimo avvio, Motivo ultimo avvio | |
-| Firmware, Indirizzo IP | |
-| Collegamento al Portal | connettività |
-| Ultimo contatto col Portal | secondi |
-| RAM interna libera, RAM interna minima, PSRAM libera | KiB |
+| Collegamento al Portal | Connesso |
+| Firmware | 2026.12.16.2 |
+| Indirizzo IP | 192.168.178.106 |
+| Motivo ultimo avvio | riavvio software |
+| PSRAM libera | 2644 KiB |
+| RAM interna libera | 49 KiB |
+| RAM interna minima | 17 KiB |
+| Segnale Wi-Fi | -52 dBm |
+| Ultimo avvio | 20 ore fa |
+| Ultimo contatto col Portal | 60 s |
 
 Tutte le entità sono attive di serie (dalla versione 0.1.3). Sui display configurati con una versione precedente, Ultimo contatto col Portal, RAM interna minima e PSRAM libera vengono attivate in automatico dopo l'aggiornamento, tranne quelle che hai disattivato tu.
 
