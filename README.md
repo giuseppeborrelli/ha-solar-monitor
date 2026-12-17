@@ -48,6 +48,7 @@ Ogni display diventa un dispositivo. L'integrazione legge `http://<display>/stat
 | Ultimo contatto col Portal | 60 s |
 
 Tutte le entità sono attive di serie (dalla versione 0.1.3).
+
 Tutto avviene nella rete locale: l'integrazione non usa servizi cloud.
 
 ---
