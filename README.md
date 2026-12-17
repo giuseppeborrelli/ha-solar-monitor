@@ -2,6 +2,18 @@
 
 Integrazione per i display **Solar Monitor**. Home Assistant trova da solo i display nella rete di casa, senza MQTT e senza configurazione.
 
+Solar Monitor è un ecosistema di display touch che mostrano in tempo reale produzione solare, consumi, batterie e meteo, collegati al portale [Solar Monitor](https://www.solarmonitorportal.it). Sul portale trovi la presentazione dei prodotti, la galleria e l'area riservata per gestire i tuoi impianti.
+
+## Modelli supportati
+
+| Modello | Descrizione | Nome di rete |
+|---|---|---|
+| [Smart Solar 10"](https://www.solarmonitorportal.it/Prodotti/Smart10) | Schermo grande da parete, il più completo: flussi di energia, autosufficienza, meteo a tre giorni, sensore di luminosità, lettura diretta dal datalogger dell'inverter | `smart-solar-10.local` |
+| [Smart Solar 7"](https://www.solarmonitorportal.it/Prodotti/Smart7) | Pannello a installazione fissa, sempre acceso: produzione, consumo di casa e scambio con la rete, anche in locale dal datalogger | `smart-solar-7.local` |
+| [Smart Solar 4"](https://www.solarmonitorportal.it/Prodotti/Smart4) | Compatto, schermo quadrato, alimentato dal quadro elettrico di barca, camper o van: solare, inverter, batterie di servizio e motore, meteo | — |
+
+Il 4" non ha ancora la pagina locale nel firmware, quindi per ora Home Assistant non lo rileva.
+
 ## Installazione con HACS
 
 1. HACS → menu ⋮ → **Repository personalizzati**.
@@ -37,4 +49,4 @@ Tutto avviene nella rete locale: l'integrazione non usa servizi cloud.
 
 ---
 
-**English** — Home Assistant integration for Solar Monitor displays. Displays are discovered via zeroconf (`_solarmonitor._tcp`) and polled locally from `/status.json`. Install it through HACS as a custom repository (category *Integration*).
+**English** — Home Assistant integration for Solar Monitor displays: Smart Solar 10", 7" and 4" (the 4" is not discoverable yet, its firmware has no local page). Displays are discovered via zeroconf (`_solarmonitor._tcp`) and polled locally from `/status.json`. Install it through HACS as a custom repository (category *Integration*). Products and the Solar Monitor portal: <https://www.solarmonitorportal.it>.
