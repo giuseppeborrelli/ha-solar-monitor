@@ -38,7 +38,7 @@ Ogni display diventa un dispositivo. L'integrazione legge `http://<display>/stat
 |---|---|
 | Collegamento al Portal | Connesso |
 | Firmware | 2026.12.16.2 |
-| Indirizzo IP | 192.168.178.106 |
+| Indirizzo IP | 192.168.XXX.XXX |
 | Motivo ultimo avvio | riavvio software |
 | PSRAM libera | 2644 KiB |
 | RAM interna libera | 49 KiB |
