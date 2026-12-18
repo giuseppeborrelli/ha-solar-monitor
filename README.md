@@ -40,6 +40,7 @@ Ogni display diventa un dispositivo. L'integrazione legge `http://<display>/stat
 | Firmware | 2026.12.16.2 |
 | Indirizzo IP | 192.168.XXX.XXX |
 | Motivo ultimo avvio | riavvio software |
+| Pagina locale | http://smart-solar-7.local/ |
 | PSRAM libera | 2644 KiB |
 | RAM interna libera | 49 KiB |
 | RAM interna minima | 17 KiB |
@@ -48,6 +49,8 @@ Ogni display diventa un dispositivo. L'integrazione legge `http://<display>/stat
 | Ultimo contatto col Portal | 60 s |
 
 Tutte le entità sono attive di serie (dalla versione 0.1.3).
+
+Il pulsante **Visita** nella pagina del dispositivo apre la scheda del modello sul sito [solarmonitorportal.it](https://www.solarmonitorportal.it); l'indirizzo della pagina locale del display è nell'entità **Pagina locale** (dalla versione 0.1.4).
 
 Tutto avviene nella rete locale: l'integrazione non usa servizi cloud.
 

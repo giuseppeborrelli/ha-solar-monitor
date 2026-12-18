@@ -42,6 +42,13 @@ class SolarMonitorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def port(self) -> int:
         return self.config_entry.data.get(CONF_PORT, DEFAULT_PORT)
 
+    @property
+    def local_page_url(self) -> str:
+        """Pagina informativa della scheda in rete locale."""
+        if self.port == DEFAULT_PORT:
+            return f"http://{self.host}/"
+        return f"http://{self.host}:{self.port}/"
+
     async def _async_update_data(self) -> dict[str, Any]:
         try:
             return await async_fetch_status(self._session, self.host, self.port)

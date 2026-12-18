@@ -79,6 +79,14 @@ SENSORS: tuple[SolarMonitorSensorDescription, ...] = (
         value_fn=lambda d: d.get("ip"),
     ),
     SolarMonitorSensorDescription(
+        key="local_page",
+        translation_key="local_page",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        # indirizzo della pagina locale della scheda: lo imposta il sensore
+        # (serve l'host della configurazione), qui resta None
+        value_fn=lambda d: None,
+    ),
+    SolarMonitorSensorDescription(
         key="portal_last_contact",
         translation_key="portal_last_contact",
         device_class=SensorDeviceClass.DURATION,
@@ -140,4 +148,6 @@ class SolarMonitorSensor(SolarMonitorEntity, SensorEntity):
 
     @property
     def native_value(self) -> Any:
+        if self.entity_description.key == "local_page":
+            return self.coordinator.local_page_url
         return self.entity_description.value_fn(self.coordinator.data)

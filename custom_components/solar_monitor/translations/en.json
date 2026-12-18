@@ -46,6 +46,9 @@
       "ip": {
         "name": "IP address"
       },
+      "local_page": {
+        "name": "Local page"
+      },
       "portal_last_contact": {
         "name": "Last Portal contact"
       },
