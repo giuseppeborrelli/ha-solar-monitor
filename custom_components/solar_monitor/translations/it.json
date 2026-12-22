@@ -31,6 +31,18 @@
       }
     },
     "sensor": {
+      "pv_power": {
+        "name": "Produzione"
+      },
+      "load_power": {
+        "name": "Consumo"
+      },
+      "grid_export": {
+        "name": "Immissione in rete"
+      },
+      "battery_soc": {
+        "name": "Batteria"
+      },
       "rssi": {
         "name": "Segnale Wi-Fi"
       },

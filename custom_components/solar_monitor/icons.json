@@ -1,6 +1,9 @@
 {
   "entity": {
     "sensor": {
+      "pv_power": { "default": "mdi:solar-power" },
+      "load_power": { "default": "mdi:home-lightning-bolt" },
+      "grid_export": { "default": "mdi:transmission-tower-import" },
       "firmware": { "default": "mdi:chip" },
       "ip": { "default": "mdi:ip-network" },
       "reset_reason": { "default": "mdi:restart-alert" },

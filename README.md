@@ -32,7 +32,20 @@ L'integrazione usa il nome di rete `.local`, non l'indirizzo IP: se il router as
 
 ## Dati
 
-Ogni display diventa un dispositivo. L'integrazione legge `http://<display>/status.json` ogni 30 secondi e crea queste entità, tutte nella sezione **Diagnostica** del dispositivo:
+Ogni display diventa un dispositivo. L'integrazione legge `http://<display>/status.json` ogni 30 secondi.
+
+Dati dell'impianto, nella sezione **Sensori** (dalla versione 0.2.0, con firmware del display 2026.12.22.1 o successivo):
+
+| Entità | Esempio |
+|---|---|
+| Produzione | 3250 W |
+| Consumo | 840 W |
+| Immissione in rete | 1900 W |
+| Batteria | 76 % |
+
+Ogni sensore compare quando il display fornisce il primo valore: senza accumulo il sensore **Batteria** può non comparire. Se il display non riceve dati dall'inverter da più di 15 minuti, i valori diventano **Sconosciuto**. Sono potenze istantanee in W: la dashboard Energia richiede invece energie in kWh, che si ricavano con l'aiutante **Integrale** di Home Assistant.
+
+Stato del display, nella sezione **Diagnostica**:
 
 | Entità | Esempio |
 |---|---|

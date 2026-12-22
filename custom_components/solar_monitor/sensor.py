@@ -14,12 +14,14 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.const import (
+    PERCENTAGE,
     SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     EntityCategory,
     UnitOfInformation,
+    UnitOfPower,
     UnitOfTime,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
@@ -42,6 +44,44 @@ class SolarMonitorSensorDescription(SensorEntityDescription):
 
     value_fn: Callable[[dict[str, Any]], Any]
 
+
+# Plant data (firmware 2026.12.22.1 or later). A sensor is created the first
+# time its value arrives, so older firmware and plants without a battery do not
+# get entities that stay unknown forever.
+PLANT_SENSORS: tuple[SolarMonitorSensorDescription, ...] = (
+    SolarMonitorSensorDescription(
+        key="pv_power",
+        translation_key="pv_power",
+        device_class=SensorDeviceClass.POWER,
+        native_unit_of_measurement=UnitOfPower.WATT,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda d: d.get("pv_power_w"),
+    ),
+    SolarMonitorSensorDescription(
+        key="load_power",
+        translation_key="load_power",
+        device_class=SensorDeviceClass.POWER,
+        native_unit_of_measurement=UnitOfPower.WATT,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda d: d.get("load_power_w"),
+    ),
+    SolarMonitorSensorDescription(
+        key="grid_export",
+        translation_key="grid_export",
+        device_class=SensorDeviceClass.POWER,
+        native_unit_of_measurement=UnitOfPower.WATT,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda d: d.get("grid_export_w"),
+    ),
+    SolarMonitorSensorDescription(
+        key="battery_soc",
+        translation_key="battery_soc",
+        device_class=SensorDeviceClass.BATTERY,
+        native_unit_of_measurement=PERCENTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda d: d.get("battery_soc_pct"),
+    ),
+)
 
 SENSORS: tuple[SolarMonitorSensorDescription, ...] = (
     SolarMonitorSensorDescription(
@@ -133,6 +173,22 @@ async def async_setup_entry(
 ) -> None:
     coordinator = entry.runtime_data
     async_add_entities(SolarMonitorSensor(coordinator, desc) for desc in SENSORS)
+
+    added: set[str] = set()
+
+    @callback
+    def _add_plant_sensors() -> None:
+        new = [
+            desc
+            for desc in PLANT_SENSORS
+            if desc.key not in added and desc.value_fn(coordinator.data) is not None
+        ]
+        if new:
+            added.update(desc.key for desc in new)
+            async_add_entities(SolarMonitorSensor(coordinator, desc) for desc in new)
+
+    _add_plant_sensors()
+    entry.async_on_unload(coordinator.async_add_listener(_add_plant_sensors))
 
 
 class SolarMonitorSensor(SolarMonitorEntity, SensorEntity):

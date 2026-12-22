@@ -31,6 +31,18 @@
       }
     },
     "sensor": {
+      "pv_power": {
+        "name": "Solar production"
+      },
+      "load_power": {
+        "name": "Home consumption"
+      },
+      "grid_export": {
+        "name": "Grid export"
+      },
+      "battery_soc": {
+        "name": "Battery"
+      },
       "rssi": {
         "name": "Wi-Fi signal"
       },
