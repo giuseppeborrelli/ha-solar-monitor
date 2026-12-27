@@ -21,7 +21,7 @@ Il 4" non ha ancora la pagina locale nel firmware, quindi per ora Home Assistant
 3. Cerca **Solar Monitor** in HACS, installala e riavvia Home Assistant.
 4. Apri Impostazioni → Dispositivi e servizi. Il display compare tra i dispositivi **rilevati**: premi **Configura**.
 
-Se il display non compare, premi **Aggiungi integrazione** → **Solar Monitor** e inserisci il suo nome di rete (`smart-solar-10.local` per il 10", `solar-monitor-7.local` per il 7", oppure `smart-solar-7.local` se il suo firmware è precedente al 2026.12.27.2) oppure il suo indirizzo IP.
+Se il display non compare, premi **Aggiungi integrazione** → **Solar Monitor** e inserisci il suo nome di rete (`solar-monitor-10.local` per il 10", `solar-monitor-7.local` per il 7"; con un firmware precedente al 2026.12.27.2 sono `smart-solar-10.local` e `smart-solar-7.local`) oppure il suo indirizzo IP.
 
 L'integrazione usa il nome di rete `.local`, non l'indirizzo IP: se il router assegna al display un nuovo indirizzo, Home Assistant continua a trovarlo. I display già configurati con l'indirizzo IP passano al nome di rete al successivo riavvio di Home Assistant.
 

@@ -42,7 +42,7 @@ class SolarMonitorConfigFlow(ConfigFlow, domain=DOMAIN):
 
         await self.async_set_unique_id(device_id)
 
-        # Prefer the mDNS host name (smart-solar-7.local): the router may hand
+        # Prefer the mDNS host name (solar-monitor-7.local): the router may hand
         # the display a new IP after a Wi-Fi reconnect, and Home Assistant
         # resolves .local names itself. Fall back to the IP if the name does
         # not answer.
@@ -109,7 +109,7 @@ class SolarMonitorConfigFlow(ConfigFlow, domain=DOMAIN):
 
         schema = vol.Schema(
             {
-                vol.Required(CONF_HOST, default="smart-solar-10.local"): str,
+                vol.Required(CONF_HOST, default="solar-monitor-10.local"): str,
                 vol.Optional(CONF_PORT, default=DEFAULT_PORT): int,
             }
         )
