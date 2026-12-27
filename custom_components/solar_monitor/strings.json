@@ -43,6 +43,33 @@
       "battery_soc": {
         "name": "Battery"
       },
+      "panel_voltage": {
+        "name": "Panel voltage"
+      },
+      "solar_current": {
+        "name": "Solar current"
+      },
+      "solar_yield_today": {
+        "name": "Solar energy today"
+      },
+      "battery_voltage": {
+        "name": "Service battery voltage"
+      },
+      "battery_current": {
+        "name": "Service battery current"
+      },
+      "starter_voltage": {
+        "name": "Starter battery voltage"
+      },
+      "charger_power": {
+        "name": "Shore charger"
+      },
+      "charger_voltage": {
+        "name": "Shore charger voltage"
+      },
+      "charger_current": {
+        "name": "Shore charger current"
+      },
       "rssi": {
         "name": "Wi-Fi signal"
       },

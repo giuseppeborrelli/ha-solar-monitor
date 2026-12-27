@@ -8,7 +8,16 @@
       "ip": { "default": "mdi:ip-network" },
       "reset_reason": { "default": "mdi:restart-alert" },
       "portal_last_contact": { "default": "mdi:cloud-clock-outline" },
-      "local_page": { "default": "mdi:web" }
+      "local_page": { "default": "mdi:web" },
+      "panel_voltage": { "default": "mdi:solar-panel" },
+      "solar_current": { "default": "mdi:solar-power" },
+      "solar_yield_today": { "default": "mdi:solar-power-variant" },
+      "battery_voltage": { "default": "mdi:battery" },
+      "battery_current": { "default": "mdi:battery-charging" },
+      "starter_voltage": { "default": "mdi:car-battery" },
+      "charger_power": { "default": "mdi:power-plug" },
+      "charger_voltage": { "default": "mdi:power-plug" },
+      "charger_current": { "default": "mdi:power-plug" }
     },
     "binary_sensor": {
       "portal": { "default": "mdi:cloud-check-outline", "state": { "off": "mdi:cloud-off-outline" } }

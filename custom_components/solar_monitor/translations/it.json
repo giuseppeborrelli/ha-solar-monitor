@@ -43,6 +43,33 @@
       "battery_soc": {
         "name": "Batteria"
       },
+      "panel_voltage": {
+        "name": "Tensione pannello"
+      },
+      "solar_current": {
+        "name": "Corrente solare"
+      },
+      "solar_yield_today": {
+        "name": "Energia solare oggi"
+      },
+      "battery_voltage": {
+        "name": "Tensione batteria servizi"
+      },
+      "battery_current": {
+        "name": "Corrente batteria servizi"
+      },
+      "starter_voltage": {
+        "name": "Tensione batteria motore"
+      },
+      "charger_power": {
+        "name": "Caricabatterie"
+      },
+      "charger_voltage": {
+        "name": "Tensione caricabatterie"
+      },
+      "charger_current": {
+        "name": "Corrente caricabatterie"
+      },
       "rssi": {
         "name": "Segnale Wi-Fi"
       },
