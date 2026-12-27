@@ -8,9 +8,9 @@ Solar Monitor è un ecosistema di display touch che mostrano in tempo reale prod
 
 | Modello | Descrizione | Nome di rete |
 |---|---|---|
-| [Smart Solar 10"](https://www.solarmonitorportal.it/Prodotti/Smart10) | Schermo grande con supporto da tavolo, il più completo: flussi di energia, autosufficienza, meteo a tre giorni, sensore di luminosità, lettura diretta dal datalogger dell'inverter | `smart-solar-10.local` |
-| [Smart Solar 7"](https://www.solarmonitorportal.it/Prodotti/Smart7) | Display con supporto da tavolo, sempre acceso: produzione, consumo di casa e scambio con la rete, anche in locale dal datalogger | `smart-solar-7.local` |
-| [Smart Solar 4"](https://www.solarmonitorportal.it/Prodotti/Smart4) | Compatto, schermo quadrato, alimentato dal quadro elettrico di barca, camper o van: solare, inverter, batterie di servizio e motore, meteo | — |
+| [Solar Monitor 10"](https://www.solarmonitorportal.it/Prodotti/Smart10) | Schermo grande con supporto da tavolo, il più completo: flussi di energia, autosufficienza, meteo a tre giorni, sensore di luminosità, lettura diretta dal datalogger dell'inverter | `solar-monitor-10.local` |
+| [Solar Monitor 7"](https://www.solarmonitorportal.it/Prodotti/Smart7) | Display con supporto da tavolo, sempre acceso: produzione, consumo di casa e scambio con la rete, anche in locale dal datalogger | `solar-monitor-7.local` |
+| [Solar Monitor 4"](https://www.solarmonitorportal.it/Prodotti/Smart4) | Compatto, schermo quadrato, alimentato dal quadro elettrico di barca, camper o van: solare, inverter, batterie di servizio e motore, meteo | — |
 
 Il 4" non ha ancora la pagina locale nel firmware, quindi per ora Home Assistant non lo rileva.
 
@@ -69,4 +69,4 @@ Tutto avviene nella rete locale: l'integrazione non usa servizi cloud.
 
 ---
 
-**English** — Home Assistant integration for Solar Monitor displays: Smart Solar 10", 7" and 4" (the 4" is not discoverable yet, its firmware has no local page). Displays are discovered via zeroconf (`_solarmonitor._tcp`) and polled locally from `/status.json`. Install it through HACS as a custom repository (category *Integration*). Products and the Solar Monitor portal: <https://www.solarmonitorportal.it>.
+**English** — Home Assistant integration for Solar Monitor displays: Solar Monitor 10", 7" and 4" (the 4" is not discoverable yet, its firmware has no local page). Displays are discovered via zeroconf (`_solarmonitor._tcp`) and polled locally from `/status.json`. Install it through HACS as a custom repository (category *Integration*). Products and the Solar Monitor portal: <https://www.solarmonitorportal.it>.
